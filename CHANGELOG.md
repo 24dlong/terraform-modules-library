@@ -1,3 +1,9 @@
+## 0.8.6 (2026-12-06)
+
+
+- chore(deps): update minor-updates (#33)
+- Co-authored-by: 24dlong-renovate[bot] <286791535+24dlong-renovate[bot]@users.noreply.github.com>
+
 ## 0.8.5 (2026-11-20)
 
 
