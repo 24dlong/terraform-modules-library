@@ -1,3 +1,13 @@
+## 0.9.0 (2026-12-09)
+
+
+- feat: add container-lambda and http-api modules, and a second-region certificate (#36)
+- container-lambda is the ECR repository and Lambda function for any HTTP
+service. http-api puts an API Gateway HTTP API on a custom domain in front
+of it. route53-acm gains create_validation_records so a second instance can
+issue a certificate in another region.
+- Co-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>
+
 ## 0.8.8 (2026-12-09)
 
 
