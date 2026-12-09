@@ -46,8 +46,23 @@ module "route53_acm" {
 }
 ```
 
-Do not call this module with a default-region `us-east-2` provider — the
-certificate would be created in the wrong region for CloudFront.
+A certificate for CloudFront must come from the `us-east-1` provider.
+
+## A second region
+
+An API Gateway custom domain needs a certificate in the API's own region.
+ACM validates a domain with the same CNAME in every region, so exactly one
+instance may own the records:
+
+```hcl
+module "route53_acm_regional" {
+  source     = "git::https://github.com/24dlong/terraform-modules-library.git//modules/route53-acm?ref=<tag>"
+  depends_on = [module.route53_acm]
+
+  domain_name               = "example.com"
+  create_validation_records = false
+}
+```
 
 ## Naming
 
@@ -101,6 +116,7 @@ No modules.
 
 | Name | Description | Type | Default | Required |
 | ---- | ----------- | ---- | ------- | :------: |
+| <a name="input_create_validation_records"></a> [create\_validation\_records](#input\_create\_validation\_records) | Whether this instance creates the DNS validation records. Set `false` for<br/>a second certificate for the same domain in another region: it validates<br/>with the records the first instance owns, so add `depends_on` that module. | `bool` | `true` | no |
 | <a name="input_domain_name"></a> [domain\_name](#input\_domain\_name) | Apex domain name of an existing public Route 53 hosted zone (e.g.<br/>"example.com"). The zone is looked up via data source and never created<br/>or destroyed by this module. The ACM certificate covers this name plus<br/>a wildcard SAN (`*.<domain_name>`). | `string` | n/a | yes |
 | <a name="input_tags"></a> [tags](#input\_tags) | Common tags merged into every resource created by this module. | `map(string)` | `{}` | no |
 
@@ -108,7 +124,7 @@ No modules.
 
 | Name | Description |
 | ---- | ----------- |
-| <a name="output_certificate_arn"></a> [certificate\_arn](#output\_certificate\_arn) | ARN of the DNS-validated ACM certificate in us-east-1 (ISSUED). |
+| <a name="output_certificate_arn"></a> [certificate\_arn](#output\_certificate\_arn) | ARN of the DNS-validated ACM certificate (ISSUED). |
 | <a name="output_name_servers"></a> [name\_servers](#output\_name\_servers) | Name servers for the adopted hosted zone (confirm registrar delegation). |
 | <a name="output_zone_id"></a> [zone\_id](#output\_zone\_id) | ID of the adopted public Route 53 hosted zone. |
 | <a name="output_zone_name"></a> [zone\_name](#output\_zone\_name) | Name of the adopted public Route 53 hosted zone. |

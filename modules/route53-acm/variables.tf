@@ -13,3 +13,13 @@ variable "tags" {
   type        = map(string)
   default     = {}
 }
+
+variable "create_validation_records" {
+  description = <<-EOT
+    Whether this instance creates the DNS validation records. Set `false` for
+    a second certificate for the same domain in another region: it validates
+    with the records the first instance owns, so add `depends_on` that module.
+  EOT
+  type        = bool
+  default     = true
+}

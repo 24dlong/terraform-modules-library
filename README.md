@@ -17,6 +17,8 @@ requirements every module in this repository must follow.
 | `route53-acm` | Import-compatible Route 53 hosted zone reference + DNS-validated `us-east-1` ACM certificate | implemented |
 | `github-oidc` | GitHub Actions OIDC provider + least-privilege, repo/branch-scoped deployment role | implemented |
 | `nextjs-lambda` | ECR repository, Lambda container function (AWS Lambda Web Adapter), Function URL | implemented |
+| `container-lambda` | ECR repository and Lambda container function for any HTTP service (AWS Lambda Web Adapter) | implemented |
+| `http-api` | API Gateway HTTP API on a custom domain in front of one Lambda | implemented |
 | `nextjs-assets` | Private, encrypted S3 bucket for Next.js static assets | implemented |
 | `nextjs-cloudfront` | CloudFront distribution fronting the Lambda Function URL (and optionally S3 assets) via OAC, with apex-to-www redirect | implemented |
 
