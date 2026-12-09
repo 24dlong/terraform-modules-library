@@ -1,3 +1,9 @@
+## 0.8.8 (2026-12-09)
+
+
+- chore(deps): update dependency checkov to v3.4.14 (#35)
+- Co-authored-by: 24dlong-renovate[bot] <286791535+24dlong-renovate[bot]@users.noreply.github.com>
+
 ## 0.8.7 (2026-12-08)
 
 
