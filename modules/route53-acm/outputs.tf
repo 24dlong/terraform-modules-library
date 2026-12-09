@@ -9,7 +9,7 @@ output "zone_name" {
 }
 
 output "certificate_arn" {
-  description = "ARN of the DNS-validated ACM certificate in us-east-1 (ISSUED)."
+  description = "ARN of the DNS-validated ACM certificate (ISSUED)."
   value       = aws_acm_certificate_validation.this.certificate_arn
 }
 

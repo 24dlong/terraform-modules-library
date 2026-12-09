@@ -1,5 +1,9 @@
 # Adopt an existing public Route 53 hosted zone and issue a DNS-validated
-# ACM certificate in us-east-1 (required for CloudFront). Intended caller is
+# ACM certificate in the region of the caller's provider.
+#
+# ACM validates a domain with the same CNAME in every region, so a second
+# instance for another region sets create_validation_records = false and
+# depends_on the instance that owns the records. Intended caller is
 # per-application shared infrastructure — not a multi-app platform root —
 # so each app's cert lives in its own Terraform state.
 #
@@ -45,7 +49,7 @@ resource "aws_route53_record" "validation" {
       name   = dvo.resource_record_name
       record = dvo.resource_record_value
       type   = dvo.resource_record_type
-    }
+    } if var.create_validation_records
   }
 
   allow_overwrite = true
@@ -58,5 +62,5 @@ resource "aws_route53_record" "validation" {
 
 resource "aws_acm_certificate_validation" "this" {
   certificate_arn         = aws_acm_certificate.this.arn
-  validation_record_fqdns = [for record in aws_route53_record.validation : record.fqdn]
+  validation_record_fqdns = var.create_validation_records ? [for record in aws_route53_record.validation : record.fqdn] : null
 }
