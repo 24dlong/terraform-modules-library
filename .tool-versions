@@ -1,4 +1,4 @@
-terraform 1.17.2
+terraform 1.17.3
 terraform-docs 0.25.1
 checkov 3.4.14
 pre-commit 4.7.0
