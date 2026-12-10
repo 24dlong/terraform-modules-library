@@ -1,3 +1,9 @@
+## 0.9.1 (2026-12-10)
+
+
+- chore(deps): update dependency terraform to v1.17.3 (#37)
+- Co-authored-by: 24dlong-renovate[bot] <286791535+24dlong-renovate[bot]@users.noreply.github.com>
+
 ## 0.9.0 (2026-12-09)
 
 
