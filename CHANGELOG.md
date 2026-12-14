@@ -1,3 +1,13 @@
+## 0.10.0 (2026-12-14)
+
+
+- feat(cognito-user-pool): add a Cognito user pool and public app client module (#39)
+- A Lite-tier pool with email as the username and one public app client for an
+application whose own backend signs users in: password sign-in and refresh
+only, token revocation on, short access and ID tokens, a writable-attribute
+allowlist that leaves out the verified flags, and deletion protection on.
+- Co-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>
+
 ## 0.9.2 (2026-12-11)
 
 
