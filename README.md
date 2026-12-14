@@ -19,6 +19,7 @@ requirements every module in this repository must follow.
 | `nextjs-lambda` | ECR repository, Lambda container function (AWS Lambda Web Adapter), Function URL | implemented |
 | `container-lambda` | ECR repository and Lambda container function for any HTTP service (AWS Lambda Web Adapter) | implemented |
 | `http-api` | API Gateway HTTP API on a custom domain in front of one Lambda | implemented |
+| `cognito-user-pool` | Cognito user pool (Lite tier) and public app client for password sign-in through an application's own backend | implemented |
 | `nextjs-assets` | Private, encrypted S3 bucket for Next.js static assets | implemented |
 | `nextjs-cloudfront` | CloudFront distribution fronting the Lambda Function URL (and optionally S3 assets) via OAC, with apex-to-www redirect | implemented |
 
