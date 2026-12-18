@@ -26,8 +26,6 @@ resource "neon_role" "app" {
 # Passwords and connection URLs are ephemeral: read at apply time, never
 # written to state or to an output.
 ephemeral "neon_connection_uri" "app" {
-  count = var.app_secret_id == null ? 0 : 1
-
   project_id = neon_project.this.id
   branch_id  = neon_project.this.branch.id
   database   = var.database_name
@@ -35,8 +33,6 @@ ephemeral "neon_connection_uri" "app" {
 }
 
 ephemeral "neon_connection_uri" "owner" {
-  count = var.migrate_secret_id == null ? 0 : 1
-
   project_id = neon_project.this.id
   branch_id  = neon_project.this.branch.id
   database   = var.database_name
@@ -46,18 +42,14 @@ ephemeral "neon_connection_uri" "owner" {
 # The service uses the pooled endpoint (PgBouncer, transaction mode): Lambda
 # opens a connection per invocation.
 resource "aws_secretsmanager_secret_version" "app" {
-  count = var.app_secret_id == null ? 0 : 1
-
   secret_id                = var.app_secret_id
-  secret_string_wo         = ephemeral.neon_connection_uri.app[0].uri_pooler
+  secret_string_wo         = ephemeral.neon_connection_uri.app.uri_pooler
   secret_string_wo_version = var.secret_version
 }
 
 # Migrations use the direct endpoint: session-level features need it.
 resource "aws_secretsmanager_secret_version" "migrate" {
-  count = var.migrate_secret_id == null ? 0 : 1
-
   secret_id                = var.migrate_secret_id
-  secret_string_wo         = ephemeral.neon_connection_uri.owner[0].uri
+  secret_string_wo         = ephemeral.neon_connection_uri.owner.uri
   secret_string_wo_version = var.secret_version
 }
