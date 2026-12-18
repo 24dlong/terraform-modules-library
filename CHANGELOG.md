@@ -1,3 +1,11 @@
+## 0.11.1 (2026-12-18)
+
+
+- fix(neon-postgres): require both secret ids so the plan can be computed (#41)
+- count on the connection URI resources depended on secrets created in the same
+apply, so terraform plan failed with Invalid count argument.
+- Co-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>
+
 ## 0.11.0 (2026-12-18)
 
 
