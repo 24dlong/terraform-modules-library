@@ -22,7 +22,8 @@ What it sets, and why:
   **direct** one.
 
 You create the two secrets (name, KMS key, resource policy are yours) and pass
-their IDs; the module only writes values. Leave an ID `null` to skip it.
+their IDs; the module only writes values. Both are required: a `count` that depends on a
+secret created in the same apply cannot be planned.
 
 ## Setup
 
@@ -83,12 +84,12 @@ No modules.
 | Name | Description | Type | Default | Required |
 | ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_app_role_name"></a> [app\_role\_name](#input\_app\_role\_name) | Least-privilege role the running service connects as. It owns nothing; the migrations grant it table privileges (the sample migration grants to a role named "app"). | `string` | `"app"` | no |
-| <a name="input_app_secret_id"></a> [app\_secret\_id](#input\_app\_secret\_id) | ID or ARN of an existing Secrets Manager secret to receive the app role's pooled connection URL (use it as the service's database URL). null skips it. The module writes the value with a write-only argument, so it is never in state. | `string` | `null` | no |
+| <a name="input_app_secret_id"></a> [app\_secret\_id](#input\_app\_secret\_id) | ID or ARN of an existing Secrets Manager secret to receive the app role's pooled connection URL (use it as the service's database URL). The module writes the value with a write-only argument, so it is never in state. | `string` | n/a | yes |
 | <a name="input_autoscaling_max_cu"></a> [autoscaling\_max\_cu](#input\_autoscaling\_max\_cu) | Largest compute size, in compute units. This is the cost cap: a traffic spike or a scraper cannot scale the database past it. | `number` | `1` | no |
 | <a name="input_autoscaling_min_cu"></a> [autoscaling\_min\_cu](#input\_autoscaling\_min\_cu) | Smallest compute size, in compute units. | `number` | `0.25` | no |
 | <a name="input_database_name"></a> [database\_name](#input\_database\_name) | Name of the application database. | `string` | `"app"` | no |
 | <a name="input_history_retention_seconds"></a> [history\_retention\_seconds](#input\_history\_retention\_seconds) | Point-in-time restore window. null uses the plan's default; the maximum depends on the plan (6 hours on Free). | `number` | `null` | no |
-| <a name="input_migrate_secret_id"></a> [migrate\_secret\_id](#input\_migrate\_secret\_id) | ID or ARN of an existing Secrets Manager secret to receive the owner role's direct (unpooled) connection URL, for Alembic migrations. null skips it. | `string` | `null` | no |
+| <a name="input_migrate_secret_id"></a> [migrate\_secret\_id](#input\_migrate\_secret\_id) | ID or ARN of an existing Secrets Manager secret to receive the owner role's direct (unpooled) connection URL, for Alembic migrations. | `string` | n/a | yes |
 | <a name="input_name"></a> [name](#input\_name) | Neon project name (e.g. "myapp-prod"). | `string` | n/a | yes |
 | <a name="input_org_id"></a> [org\_id](#input\_org\_id) | Neon organization ID (e.g. "org-cool-sea-12345678"). Not a secret. The Neon plan (Free or Launch) belongs to the organization, not the project. | `string` | n/a | yes |
 | <a name="input_owner_role_name"></a> [owner\_role\_name](#input\_owner\_role\_name) | Role that owns the database and runs migrations. | `string` | `"app_owner"` | no |

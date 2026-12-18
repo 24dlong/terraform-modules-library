@@ -63,15 +63,13 @@ variable "history_retention_seconds" {
 }
 
 variable "app_secret_id" {
-  description = "ID or ARN of an existing Secrets Manager secret to receive the app role's pooled connection URL (use it as the service's database URL). null skips it. The module writes the value with a write-only argument, so it is never in state."
+  description = "ID or ARN of an existing Secrets Manager secret to receive the app role's pooled connection URL (use it as the service's database URL). The module writes the value with a write-only argument, so it is never in state."
   type        = string
-  default     = null
 }
 
 variable "migrate_secret_id" {
-  description = "ID or ARN of an existing Secrets Manager secret to receive the owner role's direct (unpooled) connection URL, for Alembic migrations. null skips it."
+  description = "ID or ARN of an existing Secrets Manager secret to receive the owner role's direct (unpooled) connection URL, for Alembic migrations."
   type        = string
-  default     = null
 }
 
 variable "secret_version" {
