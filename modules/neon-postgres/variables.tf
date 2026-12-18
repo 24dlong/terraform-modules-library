@@ -51,9 +51,9 @@ variable "autoscaling_max_cu" {
 }
 
 variable "suspend_timeout_seconds" {
-  description = "Idle seconds before the compute suspends (scale to zero). 0 uses Neon's default; -1 never suspends, and costs the full compute."
+  description = "Idle seconds before the compute suspends (scale to zero). null leaves it to Neon (5 minutes), the only value a Free organization accepts: any explicit value fails with HTTP 412. -1 never suspends and needs a paid plan."
   type        = number
-  default     = 300
+  default     = null
 }
 
 variable "history_retention_seconds" {
