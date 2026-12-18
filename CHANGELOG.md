@@ -1,3 +1,12 @@
+## 0.11.0 (2026-12-18)
+
+
+- feat(neon-postgres): add a Neon Postgres project module (#40)
+- Creates the project, application database, an owner role for migrations and a
+least-privilege app role. Connection URLs are written to Secrets Manager with a
+write-only argument, so they never reach state.
+- Co-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>
+
 ## 0.10.0 (2026-12-14)
 
 
