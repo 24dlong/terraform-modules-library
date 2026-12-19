@@ -10,8 +10,9 @@ What it sets, and why:
 
 - **A compute size cap.** `autoscaling_max_cu` (default 1) is the cost ceiling:
   a traffic spike or a scraper cannot scale the database past it. The minimum
-  is 0.25 and the compute suspends after `suspend_timeout_seconds` (default
-  300), so an idle database costs storage only.
+  is 0.25 and the compute suspends when idle (Neon's 5 minutes unless
+  `suspend_timeout_seconds` is set, which a Free organization refuses), so an idle
+  database costs storage only.
 - **Two roles.** `owner` creates the schema and runs migrations. `app` is what
   the service connects as; it owns nothing, and the migrations grant it table
   privileges, so a compromised service cannot drop a table.
@@ -96,7 +97,7 @@ No modules.
 | <a name="input_pg_version"></a> [pg\_version](#input\_pg\_version) | Postgres major version. | `number` | `17` | no |
 | <a name="input_region_id"></a> [region\_id](#input\_region\_id) | Neon region. Keep it next to the Lambda: a query is a round trip. | `string` | `"aws-us-east-2"` | no |
 | <a name="input_secret_version"></a> [secret\_version](#input\_secret\_version) | Increase to rewrite both secrets (for example after rotating a role's password). Write-only values cannot be diffed, so Terraform only rewrites them when this changes. | `number` | `1` | no |
-| <a name="input_suspend_timeout_seconds"></a> [suspend\_timeout\_seconds](#input\_suspend\_timeout\_seconds) | Idle seconds before the compute suspends (scale to zero). 0 uses Neon's default; -1 never suspends, and costs the full compute. | `number` | `300` | no |
+| <a name="input_suspend_timeout_seconds"></a> [suspend\_timeout\_seconds](#input\_suspend\_timeout\_seconds) | Idle seconds before the compute suspends (scale to zero). null leaves it to Neon (5 minutes), the only value a Free organization accepts: any explicit value fails with HTTP 412. -1 never suspends and needs a paid plan. | `number` | `null` | no |
 
 ## Outputs
 
