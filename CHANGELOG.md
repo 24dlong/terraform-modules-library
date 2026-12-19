@@ -1,3 +1,10 @@
+## 0.11.2 (2026-12-19)
+
+
+- fix(neon-postgres): default suspend_timeout_seconds to null (#42)
+- A Free organization refuses any explicit suspend interval (HTTP 412).
+- Co-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>
+
 ## 0.11.1 (2026-12-18)
 
 
