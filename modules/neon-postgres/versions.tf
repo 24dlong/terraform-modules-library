@@ -10,7 +10,7 @@ terraform {
       # pre-release unless the constraint names it exactly, and the official
       # provider (successor to the archived kislerdm/neon) is in beta.
       # Loosen to a range when 1.0 ships.
-      version = "0.19.0-beta.4"
+      version = "0.19.0-beta.5"
     }
     aws = {
       source  = "hashicorp/aws"
